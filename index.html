@@ -1,6 +1,7 @@
 <!doctype html>
 <html class="no-js" lang="">
 <meta name="view-transition" content="same-origin" />
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&display=swap" rel="stylesheet">
 <style>
   header{
 
@@ -20,10 +21,17 @@
     font-size: 20px;
   }
   .body{
+    font-family: 'Fredoka', sans-serif;
+    font-weight: bolder;
+    font-size: 15px;
     left: 0;
     right: 0;
     background-color: #222222;
     color: #cccccc;
+  }
+  .body button {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 15px;
   }
   .body button:hover{
     cursor: pointer;
@@ -91,19 +99,13 @@
     color: #ffffff;
     text-shadow: 1px 1px 3px black;
   }
-  .inventory-grid{
-    position: relative;
-    border: 3px solid white;
-    background-color: gray;
-    padding: 15px;
-    border-radius: 10px;
-  }
   .inventory-grid[open]{
     display: grid;
     grid-template-columns: repeat(6, 70px);
     grid-template-rows: repeat(6, 100px);
-    border: 3px solid white;
-    background-color: gray;
+    border: 7px solid #333333;
+    border-radius: 10px;
+    background-color: #222222;
     gap: 5px;
     justify-content: center;
   }
@@ -111,14 +113,21 @@
     width: 60px;
     height: 100px;
     background-color: brown;
-    border: 1px solid white;
-    border-radius: 5px;
+    border: 3px solid #888888;
+    border-radius: 7px;
     justify-content: center;
     text-align: center;
     align-content: center;
   }
-  .invGomb img {
-    width: 70px;
+  .menusavGombok {
+    background-color: #222222;
+    border: 5px solid #333333;
+    border-radius: 10px;
+    width: 100px;
+    height: 100px;
+  }
+  .menusavGombok img {
+    width: 60px;
   }
   .bezaroGombka{
     right: 0;
@@ -241,15 +250,32 @@
     height: 50px;
     width: 50px;
   }
+  .fejlesztesekDialog[open]{
+    color: white;
+    display: flex;
+    justify-content: center;
+    height: 100px;
+    background-color: #222222;
+    border: 7px solid #333333;
+    border-radius: 10px;
+    scrollbar-color: #999999 #222222;
+  }
+  .fejlesztesekDialog table{
+    border-collapse: separate;
+    border-spacing: 5px 10px;
+  }
+  .fejlesztesVasarlasGomb{
+    height: 40px;
+    padding: 5px;
+    border-radius: 7px;
+    border:3px solid white;
+    background-color: #4CAF50;
+    color: white;
+  }
 </style>
 <header>
   <div>
   <table>
-    <tr>
-      <td>
-        SÖR: <span id="sorszam">0</span>
-      </td>
-    </tr>
     <tr>
       <td>
         PÉNZ: <span id="penz">0</span>
@@ -295,9 +321,24 @@
   <p id="$$$"></p>
   <button id="megerositoGomb">Vásárlás</button>
 </dialog>
+<dialog class="fejlesztesekDialog" id="fejlesztesek">
+  <table>
+    <tr>
+      <td>Új hordó</td>
+      <td id="ujHordoSzint">(LVL. 0)</td>
+      <td><button class="fejlesztesVasarlasGomb" id="ujHordoGomb">VÁSÁRLÁS</button></td>
+    </tr>
+    <tr>
+      <td>Több pénz</td>
+      <td id="penzSzorzoSzint">(LVL. 0)</td>
+      <td><button class="fejlesztesVasarlasGomb" id="penzSzorzoGomb">VÁSÁRLÁS</button></td>
+    </tr>
+  </table>
+</dialog>
 <footer>
-  <button class="btn"> SSAS</button>
-  <button class="invGomb" id="invGomb"><img src="kepek/bakc_pack.png" alt=""></button>
+
+  <button class="menusavGombok" id="invGomb"><img src="kepek/inv_ikon.png" alt=""></button>
+  <button class="menusavGombok" id="fejlesztesekGomb"><img src="kepek/fejlesztesek_gomb.png" alt=""></button>
 </footer>
   <script src="js/app.js"></script>
   <script src="js/Menusav.js"></script>
@@ -305,6 +346,7 @@
   <script src="js/inventory.js"></script>
   <script src="js/helyek.js"></script>
   <script src="js/italFozes.js"></script>
+  <script src="js/fejlesztesek.js"></script>
 
 </body>
 

@@ -130,7 +130,7 @@ function penzLevonas (ertek) {
 
 
   if (ertek > penzErtek) {
-    alert("NINCS PENZ")
+
   } else {
     penzErtek -= ertek;
     penzMegjelenites.textContent = penzErtek;

@@ -1,16 +1,17 @@
 const helyekgrid = document.querySelector(".helyek-grid");
-
+let maxHordoSzam = 7;
 let kivalasztottHely = null;
 let kivalasztottRekesz = null;
 let kivalasztottFozes = null;
 let kivalasztottTermeles = null;
+
+const osszesOszlop = []
 function helyekKeszites(rekeszNagysag) {
-  for (let i = 0; i < 5; i++) {
+  for (let i = 0; i < maxHordoSzam; i++) {
     let idozito = 0;
     let italDb = 0;
     let progressBarSzamlalo = 0;
     const oszlop = document.createElement("div");
-    oszlop.className = "oszlop";
     const hely = document.createElement("div");
     const fozes = document.createElement("div");
     const rekeszEsGomb = document.createElement("div");
@@ -18,12 +19,9 @@ function helyekKeszites(rekeszNagysag) {
     const eladasGomb = document.createElement("button");
     const progressBar = document.createElement("div");
     const progressBarBelso = document.createElement("div");
-    const vasarlasGomb = document.createElement("button");
-    vasarlasGomb.className = "oszlopVasarlasGomb";
-    oszlop.appendChild(vasarlasGomb);
-    vasarlasGomb.addEventListener("click", () => {
+    oszlop.style.display = "none";
       penzLevonas(40)
-      vasarlasGomb.style.display = "none";
+      oszlop.className = "oszlop";
       fozes.className = "fozes";
       rekesz.className = "rekesz";
       eladasGomb.className = "eladasGomb";
@@ -39,11 +37,9 @@ function helyekKeszites(rekeszNagysag) {
       oszlop.appendChild(rekeszEsGomb);
       rekeszEsGomb.appendChild(rekesz);
       rekeszEsGomb.appendChild(eladasGomb);
-    })
     hely.className = "hely";
     hely.id = "hely" + (i + 1);
-
-
+    osszesOszlop.push(oszlop);
 
     helyekgrid.appendChild(oszlop)
     hely.addEventListener('click', function () {
@@ -90,7 +86,9 @@ function helyekKeszites(rekeszNagysag) {
 
       }
     })
-
+    ujHordoGomb.addEventListener('click', function () {
+      osszesOszlop[ujHordo].style.display = "block";
+    })
   }
 }
 function betoltoCsik() {

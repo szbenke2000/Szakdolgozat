@@ -55,7 +55,7 @@ bezaroGomb.addEventListener('click', function (){
 
 ingyenPenzButton = document.getElementById('ingyenpenz');
 ingyenPenzButton.addEventListener('click', function (){
-  penzhozzaadas(20);
+  penzhozzaadas(1000);
 })
 penzLevonasButton = document.getElementById('penzlevonas');
 penzLevonasButton.addEventListener('click', function (){

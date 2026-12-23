@@ -127,11 +127,7 @@ function penzhozzaadas (ertek) {
   penzMegjelenites.textContent = penzErtek;
 }
 function penzLevonas (ertek) {
-
-
-  if (ertek > penzErtek) {
-
-  } else {
+  if (ertek <= penzErtek) {
     penzErtek -= ertek;
     penzMegjelenites.textContent = penzErtek;
   }

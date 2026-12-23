@@ -1,5 +1,7 @@
 const helyekgrid = document.querySelector(".helyek-grid");
 let maxHordoSzam = 7;
+let maxPenzSzorzo = 20;
+let penzSzorzat = 1;
 let kivalasztottHely = null;
 let kivalasztottRekesz = null;
 let kivalasztottFozes = null;
@@ -28,7 +30,7 @@ function helyekKeszites(rekeszNagysag) {
       rekeszEsGomb.className = "rekeszEsGomb";
       progressBar.className = "progressBar"
       progressBarBelso.className = "progressBarBelso";
-      eladasGomb.innerHTML = "BOOST";
+      eladasGomb.innerHTML = "ELADÁS";
       oszlop.appendChild(hely);
       oszlop.appendChild(fozes);
       oszlop.appendChild(progressBar);
@@ -77,7 +79,7 @@ function helyekKeszites(rekeszNagysag) {
     });
     eladasGomb.addEventListener('click', function () {
       if (italDb >= rekeszNagysag) {
-        penzhozzaadas(italDb)
+        penzhozzaadas(italDb*penzSzorzat)
         italDb = 0;
         rekesz.style.backgroundColor = "crimson"
         rekesz.innerHTML = `
@@ -91,8 +93,9 @@ function helyekKeszites(rekeszNagysag) {
     })
   }
 }
-function betoltoCsik() {
+function eladas() {
 
 }
+
 helyekKeszites(3)
 
